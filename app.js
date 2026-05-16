@@ -1,5 +1,12 @@
 function getTodayKey(date = new Date()) {
-  return date.toISOString().split("T")[0];
+  const d = new Date(date);
+  d.setHours(0, 0, 0, 0);
+
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
 }
 
 const quotes = [
@@ -555,13 +562,14 @@ function completeTodo(index) {
 
 function getWeekStart(date = new Date()) {
   const d = new Date(date);
-  const day = d.getDay(); // 0 = Sunday
-
-  const diff = d.getDate() - (day === 0 ? 6 : day - 1);
-  d.setDate(diff);
-
   d.setHours(0, 0, 0, 0);
 
+  const day = d.getDay(); // 0 = Sonntag
+
+  // Montag als Start
+  const diff = d.getDate() - (day === 0 ? 6 : day - 1);
+
+  d.setDate(diff);
   return d;
 }
 function renderWeekOverview() {
@@ -606,13 +614,13 @@ function renderHistory() {
   const history = document.querySelector(".history-list");
   history.innerHTML = "";
 
-  const now = new Date();
+  const baseWeek = getWeekStart(new Date());
 
   for (let w = 0; w < 4; w++) {
     let totalXP = 0;
 
-    const weekStart = getWeekStart(new Date());
-    weekStart.setDate(weekStart.getDate() - (w * 7));
+    const weekStart = new Date(baseWeek);
+    weekStart.setDate(baseWeek.getDate() - (w * 7));
 
     for (let d = 0; d < 7; d++) {
       const date = new Date(weekStart);
@@ -625,7 +633,7 @@ function renderHistory() {
       }
     }
 
-    const weekNumber = getWeekNumber(new Date(weekStart));
+    const weekNumber = getWeekNumber(weekStart);
 
     history.innerHTML += `
       <div class="history-item neutral">
