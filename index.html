@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Habit RPG</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HERO SECTION -->
+  <section class="hero-card">
+
+    <div class="hero-top">
+
+      <!-- LINKS -->
+      <div class="hero-left">
+        <h1>⚔️ Habit Tracker</h1>
+
+        <p class="quote" id="quote"></p>
+      </div>
+
+    </div>
+
+      <!-- RECHTS -->
+<div class="hero-right">
+
+  <div class="level-card">
+
+    <div class="level-row">
+      <span class="level-label">Level 0</span>
+      <span class="xp-text">0 / 100 XP</span>
+    </div>
+
+    <div class="xp-bar">
+      <div class="xp-fill"></div>
+    </div>
+
+  </div>
+
+    </div>
+
+    <!-- UNTERE INFO ZEILE -->
+    <div class="hero-bottom">
+
+      <div class="info-box">
+        📅 <span id="current-date"></span>
+      </div>
+
+      <div class="info-box state">
+        ⚡ Zustand: <span id="state"></span>
+      </div>
+
+      <div class="info-box coins">
+        💰 Coins: <span id="coins"></span>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- WOCHENÜBERSICHT -->
+<section class="overview-card">
+
+  <div class="overview-grid">
+
+    <!-- AKTUELLE WOCHE -->
+    <div class="current-week">
+
+      <h2>📅 Diese Woche</h2>
+
+      <div class="week-days">
+
+        <div class="day-card neutral">
+          <span class="day-name">Mo</span>
+        </div>
+
+        <div class="day-card neutral">
+          <span class="day-name">Di</span>
+        </div>
+
+        <div class="day-card neutral">
+          <span class="day-name">Mi</span>
+        </div>
+
+        <div class="day-card neutral">
+          <span class="day-name">Do</span>
+        </div>
+
+        <div class="day-card neutral">
+          <span class="day-name">Fr</span>
+        </div>
+
+        <div class="day-card neutral">
+          <span class="day-name">Sa</span>
+        </div>
+
+        <div class="day-card neutral">
+          <span class="day-name">So</span>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- LETZTE WOCHEN -->
+    <div class="history-weeks">
+
+      <h2>📈 Letzte Wochen</h2>
+
+      <div class="history-list">
+
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<section class="habit-card">
+
+  <!-- HEADER -->
+  <div class="habit-header">
+
+    <h2>🔥 Habits</h2>
+
+    <button class="add-habit-btn">
+      + Habit hinzufügen
+    </button>
+
+  </div>
+
+  <!-- LISTE -->
+  <div class="habit-list">
+
+    <!--
+    <div class="habit-item">
+
+  <div class="habit-main">
+
+    <div class="habit-info">
+      <div class="habit-name">Lesen</div>
+      <div class="habit-meta">
+        ⭐ XP: 10 | ⚙️ leicht | 📝 20 Seiten
+      </div>
+    </div>
+
+    <div class="habit-actions">
+      <button class="btn">⚙️</button>
+      <button class="btn danger">🗑</button>
+      <button class="btn success">✔ Fertig</button>
+    </div>
+
+  </div>
+
+  <div class="habit-streak">
+    <div class="streak-number">5</div>
+    <div class="streak-label">Streak</div>
+  </div>
+
+</div>
+    -->
+
+    
+
+  </div>
+
+</section>
+
+
+
+
+<section class="todo-card">
+
+  <div class="todo-header">
+    <h2>🗒️ To-Dos</h2>
+
+    <button class="add-todo-btn">
+      + Aufgabe hinzufügen
+    </button>
+  </div>
+
+  <div class="todo-list">
+
+    <!-- 
+    <div class="todo-item">
+
+      <div class="todo-text">
+        <div class="todo-title">Mathe Hausaufgaben</div>
+        <div class="todo-meta">📌 Heute • ⭐ 15 XP</div>
+      </div>
+
+      <div class="todo-actions">
+
+        <button class="btn success done-btn">
+          ✔ Fertig
+        </button>
+
+        <button class="btn small">⚙️</button>
+        <button class="btn small danger">🗑</button>
+
+      </div>
+
+    </div>
+    -->
+    
+
+  </div>
+
+</section>
+
+
+
+<section class="settings-card">
+
+  <h2>⚙️ Einstellungen</h2>
+
+  <div class="settings-box">
+
+    <div class="settings-info">
+      <p>Hier kannst du dein komplettes Fortschrittssystem zurücksetzen.</p>
+      <p class="warning">⚠️ Alle Habits, XP, Coins und Streaks werden gelöscht.</p>
+    </div>
+
+    <button class="reset-btn">
+      🔄 Reset alles
+    </button>
+
+  </div>
+
+</section>
+
+
+
+<div id="habit-popup" class="popup hidden">
+
+  <div class="popup-box">
+
+    <h3>Neues Habit</h3>
+
+    <input id="habit-name" placeholder="Name" />
+
+    <select id="habit-difficulty">
+      <option value="leicht">leicht</option>
+      <option value="mittel">mittel</option>
+      <option value="schwer">schwer</option>
+    </select>
+
+    <label>Uhrzeit (optional)</label>
+
+    <input
+      type="time"
+      id="habit-time"
+    />  
+
+    <div class="popup-actions">
+      <button onclick="createHabit()">Erstellen</button>
+      <button onclick="closePopup()">Abbrechen</button>
+    </div>
+
+  </div>
+
+</div>
+
+<div id="todo-popup" class="popup hidden">
+
+  <div class="popup-box">
+
+    <h3>Neue Aufgabe</h3>
+
+    <input
+      id="todo-name"
+      placeholder="Aufgabe"
+    />
+
+    <select id="todo-difficulty">
+
+      <option value="leicht">
+        leicht
+      </option>
+
+      <option value="mittel">
+        mittel
+      </option>
+
+      <option value="schwer">
+        schwer
+      </option>
+
+    </select>
+
+    <label>Zieldatum</label>
+
+<input
+  type="date"
+  id="todo-date"
+/>
+
+    <div class="popup-actions">
+
+      <button onclick="createTodo()">
+        Erstellen
+      </button>
+
+      <button onclick="closeTodoPopup()">
+        Abbrechen
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+</div>
+
+<script src="storage.js"></script>
+<script src="edit.js"></script>
+<script src="state.js"></script>
+<script src="xp.js"></script>
+<script src="habits.js"></script>
+<script src="todos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
