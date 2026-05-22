@@ -217,6 +217,27 @@
 
 
 
+<section class="nogo-card">
+
+  <!-- HEADER -->
+  <div class="nogo-header">
+
+    <h2>❌ No-Gos</h2>
+
+    <button class="add-nogo-btn">
+      + No-Go hinzufügen
+    </button>
+
+  </div>
+
+  <!-- LISTE -->
+  <div class="nogo-list">
+
+  </div>
+</section>
+
+
+
 <section class="settings-card">
 
   <h2>⚙️ Einstellungen</h2>
@@ -310,6 +331,67 @@
 
       <button onclick="closeTodoPopup()">
         Abbrechen
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<div id="nogo-popup" class="popup hidden">
+
+  <div class="popup-content">
+
+    <h2>Neues NoGo</h2>
+
+    <!-- NAME -->
+    <input
+      id="nogo-name"
+      type="text"
+      placeholder="z.B. Kein YouTube"
+    >
+
+    <!-- DIFFICULTY -->
+    <select id="nogo-difficulty">
+
+      <option value="leicht">
+        Leicht
+      </option>
+
+      <option value="mittel">
+        Mittel
+      </option>
+
+      <option value="schwer">
+        Schwer
+      </option>
+
+    </select>
+
+    <!-- TIME -->
+    <input
+      id="nogo-time"
+      type="time"
+    >
+
+    <!-- BUTTONS -->
+    <div class="popup-buttons">
+
+      <button
+        class="btn success"
+        onclick="createNogo()">
+
+        Erstellen
+
+      </button>
+
+      <button
+        class="btn danger"
+        onclick="closeNogoPopup()">
+
+        Abbrechen
+
       </button>
 
     </div>
