@@ -81,6 +81,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   renderHabits();
   renderTodos();
+  renderNogos();
 
   renderWeekOverview();
   renderHistory();
@@ -124,17 +125,22 @@ function resetGame() {
   // TODOS RESET
   localStorage.removeItem("habitRPG_todos");
 
+  // NOGOS RESET
+localStorage.removeItem("habitRPG_nogos");
+
   // STATS RESET
   localStorage.removeItem("habitRPG_stats");
 
   // Arrays leeren
   habits = [];
   todos = [];
+  nogos = [];
   stats = {};
 
   // UI neu rendern
   renderHabits();
   renderTodos();
+  renderNogos();
   renderWeekOverview();
   renderHistory();
 
@@ -300,7 +306,17 @@ saveStats();
 
   list.innerHTML = "";
 
-  habits.forEach((h, index) => {
+  const sortedHabits = [...habits].sort((a, b) => {
+  // Keine Uhrzeit -> nach unten
+  if (!a.time) return 1;
+  if (!b.time) return -1;
+
+  return a.time.localeCompare(b.time);
+});
+
+sortedHabits.forEach((h) => {
+
+  const index = habits.indexOf(h);
 
     list.innerHTML += `
 
@@ -434,19 +450,48 @@ function completeHabit(index) {
   renderHabits();
 }
 function checkHabitReset() {
+
   const today = getTodayKey();
+
   let changed = false;
 
   habits.forEach(habit => {
+
+    if (!habit.lastCompleted) {
+
+      habit.completedToday = false;
+      return;
+    }
+
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+
+    const yesterdayKey = getTodayKey(yesterday);
+
+    // Streak reset wenn Tag verpasst
+    if (
+      habit.lastCompleted !== yesterdayKey &&
+      habit.lastCompleted !== today
+    ) {
+
+      habit.streak = 0;
+      changed = true;
+    }
+
+    // Neuer Tag
     if (habit.lastCompleted !== today) {
+
       if (habit.completedToday) {
+
         habit.completedToday = false;
         changed = true;
       }
     }
   });
 
-  if (changed) saveHabits();
+  if (changed) {
+    saveHabits();
+  }
 }
 
 
@@ -457,7 +502,18 @@ function renderTodos() {
 
   list.innerHTML = "";
 
-  todos.forEach((todo, index) => {
+  const sortedTodos = [...todos].sort((a, b) => {
+
+  // Kein Datum -> nach unten
+  if (!a.targetDate) return 1;
+  if (!b.targetDate) return -1;
+
+  return new Date(a.targetDate) - new Date(b.targetDate);
+});
+
+sortedTodos.forEach((todo) => {
+
+  const index = todos.indexOf(todo);
 
     list.innerHTML += `
 
@@ -556,6 +612,278 @@ function completeTodo(index) {
 
   saveTodos();
   renderTodos();
+}
+
+
+
+const NOGOS_KEY = "habitRPG_nogos";
+
+let nogos = loadNogos();
+
+function loadNogos() {
+  const data = localStorage.getItem(NOGOS_KEY);
+  return data ? JSON.parse(data) : [];
+}
+
+function saveNogos() {
+  localStorage.setItem(
+    NOGOS_KEY,
+    JSON.stringify(nogos)
+  );
+}
+function createNogo() {
+
+  const name =
+    document.getElementById("nogo-name").value;
+
+  const difficulty =
+    document.getElementById("nogo-difficulty").value;
+
+  const time =
+    document.getElementById("nogo-time").value;
+
+  const xp = calculateXP(difficulty);
+
+  const nogo = {
+  name,
+  difficulty,
+  xp,
+  streak: 0,
+  time,
+
+  brokenToday: false,
+  lastBroken: null,
+  lastChecked: getTodayKey()
+};
+
+  nogos.push(nogo);
+
+  saveNogos();
+  renderNogos();
+  closeNogoPopup();
+}
+function renderNogos() {
+
+  checkNogoReset();
+
+  const list =
+    document.querySelector(".nogo-list");
+
+  if (!list) return;
+
+  list.innerHTML = "";
+
+  const sortedNogos = [...nogos].sort((a, b) => {
+
+    if (!a.time) return 1;
+    if (!b.time) return -1;
+
+    return a.time.localeCompare(b.time);
+  });
+
+  sortedNogos.forEach((n) => {
+
+    const index = nogos.indexOf(n);
+
+    list.innerHTML += `
+
+    <div class="nogo-item">
+
+      <div class="nogo-main">
+
+        <div class="nogo-info">
+
+          <div class="nogo-name">
+            ${n.name}
+          </div>
+
+          <div class="nogo-meta">
+            💀 Penalty: ${n.xp} XP
+            | ⚙️ ${n.difficulty}
+            ${n.time ? `| ⏰ ${n.time}` : ""}
+          </div>
+
+        </div>
+
+        <div class="nogo-actions">
+
+          <button
+            class="btn"
+            onclick="openNogoSettings(${index})">
+
+            ⚙️
+
+          </button>
+
+          <button
+            class="btn small danger"
+            onclick="deleteNogo(${index})">
+
+            🗑
+
+          </button>
+
+          <button
+            class="btn fail"
+            onclick="breakNogo(${index})">
+
+            Gebrochen
+
+          </button>
+
+        </div>
+
+      </div>
+
+      <div class="nogo-penalty
+        ${n.brokenToday ? "streak-off" : "streak-done"}">
+
+        <div class="penalty-number">
+          ${n.streak}
+        </div>
+
+        <div class="penalty-label">
+          Clean
+        </div>
+
+      </div>
+
+    </div>
+
+    `;
+  });
+}
+function openNogoSettings(index) {
+
+  const nogo = nogos[index];
+
+  const newName =
+    prompt("Name ändern:", nogo.name);
+
+  if (newName) {
+    nogo.name = newName;
+  }
+
+  const newDifficulty = prompt(
+    "Schwierigkeit: leicht / mittel / schwer",
+    nogo.difficulty
+  );
+
+  if (newDifficulty) {
+    nogo.difficulty = newDifficulty;
+    nogo.xp = calculateXP(newDifficulty);
+  }
+
+  const newTime = prompt(
+    "Uhrzeit:",
+    nogo.time || ""
+  );
+
+  nogo.time = newTime;
+
+  saveNogos();
+  renderNogos();
+}
+function deleteNogo(index) {
+
+  nogos.splice(index, 1);
+
+  saveNogos();
+  renderNogos();
+}
+function breakNogo(index) {
+
+  const nogo = nogos[index];
+
+  if (nogo.brokenToday) return;
+
+  const state = getState();
+
+  // XP ABZIEHEN
+  state.xp -= nogo.xp;
+
+  if (state.xp < 0) {
+    state.xp = 0;
+  }
+
+  // STREAK RESET
+  nogo.streak = 0;
+
+  nogo.brokenToday = true;
+  nogo.lastBroken = getTodayKey();
+
+  saveState(state);
+  saveNogos();
+
+  updateUI(state);
+  renderNogos();
+}
+function checkNogoReset() {
+
+  const today = new Date();
+  today.setHours(0,0,0,0);
+
+  let changed = false;
+
+  nogos.forEach(nogo => {
+
+    // Falls noch nie geprüft
+    if (!nogo.lastChecked) {
+      nogo.lastChecked = getTodayKey();
+      changed = true;
+      return;
+    }
+
+    const lastDate = new Date(nogo.lastChecked);
+    lastDate.setHours(0,0,0,0);
+
+    // Differenz in Tagen
+    const diffDays =
+      Math.floor(
+        (today - lastDate) / (1000 * 60 * 60 * 24)
+      );
+
+    // Nur wenn neuer Tag
+    if (diffDays >= 1) {
+
+      // WENN GESTERN CLEAN WAR
+      if (!nogo.brokenToday && diffDays === 1) {
+
+        nogo.streak += 1;
+
+      } else {
+
+        // Tag ausgelassen ODER gebrochen
+        nogo.streak = 0;
+      }
+
+      // Reset für neuen Tag
+      nogo.brokenToday = false;
+
+      // Speichern
+      nogo.lastChecked = getTodayKey();
+
+      changed = true;
+    }
+  });
+
+  if (changed) {
+    saveNogos();
+  }
+}
+document.querySelector(".add-nogo-btn")
+.addEventListener("click", () => {
+
+  document
+    .getElementById("nogo-popup")
+    .classList.remove("hidden");
+});
+
+function closeNogoPopup() {
+
+  document
+    .getElementById("nogo-popup")
+    .classList.add("hidden");
 }
 
 
