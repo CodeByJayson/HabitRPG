@@ -1,9 +1,34 @@
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
-  background: #0f172a;
-  color: white;
   padding: 20px;
+  
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: #f8fafc;
+
+  /* Dunkles, modulares Grid-Muster + farbige Energie-Zentren */
+  background:
+    radial-gradient(circle at 10% 10%, rgba(168, 85, 247, 0.25), transparent 35%),
+    radial-gradient(circle at 90% 80%, rgba(0, 242, 254, 0.2), transparent 40%),
+    /* Das digitale Raster-Muster (Grid) */
+    linear-gradient(rgba(18, 24, 38, 0.95) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(18, 24, 38, 0.95) 2px, #030712 2px);
+  
+  /* Größe des Hintergrund-Rasters */
+  background-size: 100% 100%, 100% 100%, 30px 30px, 30px 30px;
+  background-attachment: fixed;
+  
+  min-height: 100vh;
+  overflow-x: hidden;
+  
+  /* Ein leichter CRT-Monitor-Effekt (Retro-Gaming-Vibe) */
+  text-shadow: 0 0 1px rgba(255,255,255,0.1);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Ein globaler Knall-Effekt für Auswahl oder wichtige Elemente später */
+::selection {
+  background: #00f2fe;
+  color: #000;
 }
 
 /* APP BREITE */
@@ -12,53 +37,106 @@ body {
   margin: auto;
 }
 
-/* HERO CARD */
+
+
+
+
+
+
+
+
+
+
+
+/* ==========================================================================
+   HERO CARD (Das zentrale RPG-Dashboard)
+   ========================================================================== */
 .hero-card {
-  background: #1e293b;
-  border-radius: 18px;
-  padding: 24px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(30, 41, 59, 0.75),
+    rgba(15, 23, 42, 0.95)
+  );
+  
+  /* Backdrop-Blur lässt die Box wie gefrorenes Energie-Glas wirken */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  /* Ein feiner, doppelter Rahmen-Effekt für Tiefe */
+  border: 1px solid rgba(99, 102, 241, 0.25);
+  border-radius: 24px;
+  padding: 28px;
+  overflow: hidden;
+
+  /* Mächtiger Schatten mit magischem lila/blauen Leuchten */
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.5),
+    inset 0 0 20px rgba(99, 102, 241, 0.1);
+  
+  transition: transform 0.3s ease, border-color 0.3s ease;
 }
 
-/* OBERER BEREICH */
+/* Subtiler Schimmer auf der Karte selbst */
+.hero-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    125deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.05),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+/* OBERER BEREICH (Optimiert für Mobile: bricht auf kleinen Bildschirmen um) */
 .hero-top {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
   gap: 30px;
+  flex-wrap: wrap; 
 }
 
-/* LINKS */
+/* LINKS: Titel & Zitat */
 .hero-left {
   flex: 1;
-  min-width: 0;
+  min-width: 250px;
 }
 
 .hero-left h1 {
   margin: 0;
-  font-size: 32px;
+  font-size: 36px;
+  font-weight: 800;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
 }
 
 .quote {
-  margin-top: 10px;
-  opacity: 0.75;
+  margin-top: 12px;
+  color: #94a3b8;
+  font-style: italic;
   font-size: 15px;
   max-width: 800px;
-  line-height: 1.5;
+  line-height: 1.6;
+  border-left: 3px solid #6366f1;
+  padding-left: 12px;
 }
 
-/* RECHTS */
+/* RECHTS: Level-Anzeige */
 .hero-right {
   flex: 0 0 320px;
-  min-width: 260px;
+  min-width: 280px;
 }
 
 /* LEVEL CARD */
 .level-card {
-  background: #0f172a;
-  border: 1px solid #334155;
-  border-radius: 14px;
-  padding: 16px;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
 }
 
 /* LEVEL ZEILE */
@@ -66,84 +144,197 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-
-  margin-bottom: 10px;
+  margin-bottom: 12px;
   font-weight: bold;
 }
 
 .level-label {
-  background: rgba(56, 189, 248, 0.15);
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(99, 102, 241, 0.25));
   color: #38bdf8;
-
-  padding: 6px 12px;
+  padding: 6px 16px;
   border-radius: 999px;
-
   font-size: 14px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  text-shadow: 0 0 8px rgba(56, 189, 248, 0.5);
 }
 
 .xp-text {
-  opacity: 0.8;
-  font-size: 14px;
+  color: #38bdf8;
+  font-family: monospace; /* Gamer/Zahlen-Vibe */
+  font-size: 15px;
+  text-shadow: 0 0 6px rgba(56, 189, 248, 0.3);
 }
 
-/* XP BAR */
+/* XP BAR (Die dicke, animierte Leiste) */
 .xp-bar {
-  height: 18px;
+  height: 22px; /* Etwas dicker für mehr Wucht */
   background: #020617;
   border-radius: 999px;
   overflow: hidden;
-  border: 1px solid #334155;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.8);
 }
 
 .xp-fill {
   height: 100%;
-  width: 0%;
-
+  width: 0%; /* Wird via JS gesteuert */
   background: linear-gradient(
     90deg,
     #38bdf8,
-    #0ea5e9
+    #6366f1,
+    #a855f7
   );
-
   border-radius: 999px;
-
-  transition: width 0.3s;
+  position: relative;
+  transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); /* Elastischer "Level Up"-Effekt */
+  box-shadow: 0 0 12px rgba(99, 102, 241, 0.8);
 }
 
-/* UNTERER BEREICH */
+/* Der wandernde Lichtstrahl auf der XP-Leiste */
+.xp-fill::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -40%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.6),
+    transparent
+  );
+  animation: xpGlow 2.5s infinite linear;
+}
+
+/* UNTERER BEREICH (Stats-Boxen) */
 .hero-bottom {
-  margin-top: 20px;
-
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); /* Passt sich automatisch der Bildschirmbreite an */
+  gap: 16px;
   width: 100%;
 }
 
 /* INFO BOXEN */
 .info-box {
-  flex: 1;
-
-  background: #0f172a;
-  border: 1px solid #334155;
-  border-radius: 12px;
-
-  padding: 12px 14px;
-
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 14px;
   text-align: center;
-  font-weight: bold;
-
-  min-width: 0;
+  font-weight: 700;
+  font-size: 16px;
+  color: #e2e8f0;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  transition: all 0.2s ease;
 }
 
-/* SPEZIELLE FARBEN */
+.info-box:hover {
+  transform: translateY(-3px);
+  background: rgba(15, 23, 42, 0.8);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* SPEZIELLE COLOR-GRADIENTS FÜR STATS */
 .state {
   color: #facc15;
+  text-shadow: 0 0 10px rgba(250, 204, 21, 0.3);
 }
 
 .coins {
   color: #fbbf24;
+  text-shadow: 0 0 10px rgba(251, 191, 36, 0.3);
+  animation: pulseGold 3s infinite ease-in-out;
+}
+
+/* SHOP & MODALS */
+.shop-btn {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  padding: 14px 22px;
+  border-radius: 50px; /* Runder Button */
+  background: linear-gradient(135deg, #fbbf24, #d97706);
+  color: #020617;
+  border: none;
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(217, 119, 6, 0.4);
+  transition: all 0.2s ease;
+  z-index: 900;
+}
+
+.shop-btn:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 15px 35px rgba(217, 119, 6, 0.6);
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.85);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.modal-content {
+  width: 420px;
+  max-height: 80vh;
+  overflow-y: auto;
+  background: #1e293b;
+  color: white;
+  padding: 24px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+  animation: scaleUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.shop-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px;
+  border-radius: 12px;
+  background: #0f172a;
+  border: 1px solid rgba(255,255,255,0.04);
+  transition: background 0.2s ease;
+}
+
+.shop-item:hover {
+  background: #152238;
+  border-color: rgba(251, 191, 36, 0.2);
+}
+
+/* ==========================================================================
+   ANIMATIONS (Das Herzstück für das RPG-Gefühl)
+   ========================================================================== */
+
+@keyframes pulseGold {
+  0%, 100% { text-shadow: 0 0 8px rgba(251, 191, 36, 0.2); }
+  50% { text-shadow: 0 0 18px rgba(251, 191, 36, 0.6); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleUp {
+  from { transform: scale(0.9) translateY(10px); opacity: 0; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
 }
 
 
@@ -152,140 +343,214 @@ body {
 
 
 
-
-/* OVERVIEW CARD */
+/* ==========================================================================
+   OVERVIEW CARD (Das Quest-Log & Aktivitäts-Heatmap)
+   ========================================================================== */
 .overview-card {
   margin-top: 24px;
-
-  background: #1e293b;
-  border-radius: 18px;
-
-  padding: 20px;
-
-  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  background: linear-gradient(
+    145deg,
+    rgba(30, 41, 59, 0.75),
+    rgba(15, 23, 42, 0.95)
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 24px; /* Angepasst an die Hero-Card */
+  padding: 24px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
 }
 
-/* GRID */
+.overview-card h2 {
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* GRID LAYOUT (Optimiert für Flexibilität) */
 .overview-grid {
   display: grid;
-  grid-template-columns: 0.9fr 1.6fr;
-  gap: 20px;
+  grid-template-columns: 1.1fr 1.4fr; /* Leicht verschoben für besseres Balancing */
+  gap: 24px;
   align-items: start;
 }
 
-/* TAGE */
+/* Falls der Bildschirm zu klein wird, bricht das Grid sauber untereinander */
+@media (max-width: 768px) {
+  .overview-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   DIE WOCHENTAGE (Kompaktes 4-über-3 Layout)
+   ========================================================================== */
 .week-days {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  /* Genau 4 gleich breite Spalten */
+  grid-template-columns: repeat(4, 1fr); 
+  gap: 10px;
+  margin-top: 15px;
 }
 
 /* DAY CARD */
 .day-card {
-  height: 68px;
-
-  border-radius: 10px;
-
+  /* Feste Höhe, damit es quadratischer und kompakter wirkt */
+  height: 90px; 
+  border-radius: 12px;
   display: flex;
   justify-content: center;
   align-items: center;
-
-  font-weight: bold;
-
-  border: 1px solid rgba(255,255,255,0.05);
-
-  transition: 0.2s;
+  font-weight: 800;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: all 0.23s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .day-name {
-  font-size: 13px;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .day-card:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px) scale(1.04);
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+  z-index: 2;
 }
 
-/* HISTORY */
+/* ==========================================================================
+   RPG HEATMAP FARBSTUFEN (Deine Klassen mit maximalem Saft)
+   ========================================================================== */
+.neutral {
+  background: rgba(15, 23, 42, 0.6);
+  color: #64748b;
+  border: 1px dashed rgba(255, 255, 255, 0.05);
+}
+
+/* ROT (Fail-Streak / Schaden genommen) */
+.r1 { background: rgba(239, 68, 68, 0.10); color: #fca5a5; }
+.r2 { background: rgba(239, 68, 68, 0.20); color: #fca5a5; }
+.r3 { background: rgba(239, 68, 68, 0.35); color: #ef4444; }
+.r4 { background: rgba(239, 68, 68, 0.55); color: #fff; }
+.r5 { 
+  background: #ef4444; 
+  color: #fff;
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.5); /* Endgegner-Fail Leuchten */
+}
+
+/* GELB (Mittelprächtig / Okay) */
+.y1 { background: rgba(234, 179, 8, 0.10); color: #fde047; }
+.y2 { background: rgba(234, 179, 8, 0.20); color: #fde047; }
+.y3 { background: rgba(234, 179, 8, 0.35); color: #eab308; }
+.y4 { background: rgba(234, 179, 8, 0.55); color: #fff; }
+.y5 { 
+  background: #eab308; 
+  color: #0f172a;
+  box-shadow: 0 0 15px rgba(234, 179, 8, 0.5);
+}
+
+/* GRÜN (Perfekter Tag / Absolute Legend) */
+.g1 { background: rgba(34, 197, 94, 0.10); color: #86efac; }
+.g2 { background: rgba(34, 197, 94, 0.20); color: #86efac; }
+.g3 { background: rgba(34, 197, 94, 0.35); color: #22c55e; }
+.g4 { background: rgba(34, 197, 94, 0.55); color: #fff; }
+.g5 { 
+  background: linear-gradient(135deg, #22c55e, #10b981); 
+  color: #fff;
+  box-shadow: 0 0 18px rgba(34, 197, 94, 0.6); /* Legendärer Glow */
+  text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+/* ==========================================================================
+   LETZTE WOCHEN (Die Quest-Historie)
+   ========================================================================== */
 .history-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-
+  gap: 10px;
   max-height: 210px;
   overflow-y: auto;
-
-  padding-right: 4px;
+  padding-right: 6px;
 }
 
-/* SCROLLBAR */
+/* Stylischer Sci-Fi Scrollbar */
 .history-list::-webkit-scrollbar {
   width: 6px;
 }
 
-.history-list::-webkit-scrollbar-thumb {
-  background: #334155;
+.history-list::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
   border-radius: 999px;
 }
 
-/* HISTORY ITEM */
+.history-list::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.3);
+  border-radius: 999px;
+  transition: background 0.2s;
+}
+
+.history-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.6);
+}
+
+/* HISTORY ITEM (Einzelne vergangene Woche) */
 .history-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
-
-  padding: 10px 14px;
-
-  border-radius: 12px;
-
-  font-weight: bold;
+  padding: 12px 16px;
+  background: rgba(15, 23, 42, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 14px;
   font-size: 14px;
-
-  min-height: 40px;
+  color: #cbd5e1;
+  transition: all 0.2s ease;
 }
 
-/* NEUTRAL */
-.neutral {
-  background: #0f172a;
+.history-item:hover {
+  background: rgba(30, 41, 59, 0.5);
+  border-color: rgba(99, 102, 241, 0.2);
+  transform: translateX(2px); /* Schiebt sich cool nach rechts beim Hover */
 }
 
-/* ROT */
-.r1 { background: rgba(239, 68, 68, 0.15); }
-.r2 { background: rgba(239, 68, 68, 0.25); }
-.r3 { background: rgba(239, 68, 68, 0.35); }
-.r4 { background: rgba(239, 68, 68, 0.45); }
-.r5 { background: rgba(239, 68, 68, 0.60); }
-
-/* GELB */
-.y1 { background: rgba(250, 204, 21, 0.15); }
-.y2 { background: rgba(250, 204, 21, 0.25); }
-.y3 { background: rgba(250, 204, 21, 0.35); }
-.y4 { background: rgba(250, 204, 21, 0.45); }
-.y5 { background: rgba(250, 204, 21, 0.60); }
-
-/* GRÜN */
-.g1 { background: rgba(34, 197, 94, 0.15); }
-.g2 { background: rgba(34, 197, 94, 0.25); }
-.g3 { background: rgba(34, 197, 94, 0.35); }
-.g4 { background: rgba(34, 197, 94, 0.45); }
-.g5 { background: rgba(34, 197, 94, 0.60); }
+/* Erstellt einen kleinen "Abgeschlossen"-Indikator vor dem Text */
+.history-item span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
 
 
 
 
 
 
-
-
-
-/* HABIT CARD */
+/* ==========================================================================
+   HABIT CARD (Das aktive Quest-Log)
+   ========================================================================== */
 .habit-card {
   margin-top: 24px;
-
-  background: #1e293b;
-  border-radius: 18px;
-  padding: 20px;
-
-  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  background: linear-gradient(
+    145deg,
+    rgba(30, 41, 59, 0.75),
+    rgba(15, 23, 42, 0.95)
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 24px; /* Vereinheitlicht mit den anderen Cards */
+  padding: 24px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
 }
 
 /* HEADER */
@@ -293,201 +558,307 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-
-  margin-bottom: 16px;
+  margin-bottom: 20px;
 }
 
 .habit-header h2 {
   margin: 0;
+  font-size: 22px;
+  font-weight: 800;
 }
 
-/* LILA ADD BUTTON */
+/* LILA ADD BUTTON (Glow-Upgrade) */
 .add-habit-btn {
-  background: #8735d5;
+  background: linear-gradient(135deg, #8735d5, #6366f1);
   color: white;
-
   border: none;
-  padding: 10px 14px;
-
-  border-radius: 12px;
-
-  font-weight: bold;
+  padding: 10px 18px;
+  border-radius: 14px;
+  font-weight: 700;
   cursor: pointer;
-
-  transition: 0.2s;
+  box-shadow: 0 4px 15px rgba(135, 53, 213, 0.3);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .add-habit-btn:hover {
-  background: #7019c2;
-  transform: scale(1.05);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(135, 53, 213, 0.5);
+  filter: brightness(1.1);
 }
 
 /* LISTE */
 .habit-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
-/* ITEM */
+/* ITEM (Die Quest-Reihe) */
 .habit-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
-
-  background: #0f172a;
-  border: 1px solid #334155;
-  border-radius: 14px;
-
-  padding: 16px;
+  flex-direction: row-reverse; /* Dreht das Layout, damit der feurige Streak links steht und sofort ins Auge sticht! */
+  
+  background: linear-gradient(
+    145deg,
+    rgba(15, 23, 42, 0.8),
+    rgba(2, 6, 23, 0.9)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 18px;
   gap: 20px;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+.habit-item:hover {
+  transform: translateX(4px); /* Schiebt sich wie eine ausgewählte Quest leicht rein */
+  border-color: rgba(139, 92, 246, 0.4);
+  box-shadow:
+    0 12px 30px rgba(0,0,0,0.4),
+    0 0 20px rgba(139, 92, 246, 0.15);
+}
+
+/* MAIN CONTAINER (Text + Buttons nebeneinander statt untereinander) */
+.habit-main {
+  display: flex;
+  flex-direction: row; /* Auf Row geändert! Text links, Buttons rechts */
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex: 1;
+  width: 100%;
+}
+
+/* Falls das Display zu klein wird, brechen Text und Buttons untereinander */
+@media (max-width: 600px) {
+  .habit-item { flex-direction: column; }
+  .habit-main { flex-direction: column; align-items: flex-start; }
+  .habit-actions { width: 100%; justify-content: flex-end; }
+}
 
 .habit-info {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-
+  gap: 4px;
   min-width: 0;
 }
 
 .habit-name {
-  font-weight: bold;
+  font-weight: 700;
   font-size: 18px;
+  color: #f1f5f9;
 }
 
 .habit-meta {
-  font-size: 15px;
-  opacity: 0.75;
+  font-size: 14px;
+  color: #94a3b8;
 }
 
-.habit-main {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-
-  flex: 1;
-}
-
+/* BUTTONS (Aktionen) */
 .habit-actions {
   display: flex;
   gap: 8px;
 }
 
 .habit-actions .btn {
-  width: 38px;
-  height: 34px;
-
+  width: 40px;
+  height: 40px; /* Quadratischer und griffiger */
   padding: 0;
-
   display: flex;
   justify-content: center;
   align-items: center;
-
-  font-size: 13px;
+  font-size: 15px;
+  border-radius: 12px;
+  background: rgba(30, 41, 59, 0.8);
+  border: 1px solid rgba(255,255,255,0.08);
+  cursor: pointer;
+  color: #e2e8f0;
+  transition: all 0.2s ease;
 }
 
+/* Einzelne Button-Zustände */
+.habit-actions .btn:hover {
+  background: #334155;
+  transform: scale(1.05);
+}
 
-/* STREAK */
+/* Spezieller Erfolg-Button für das "✔ Fertig" */
+.habit-actions .btn.success {
+  width: auto; /* Erlaubt Text wie "✔ Fertig" */
+  padding: 0 16px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  border: none;
+  font-weight: 700;
+  color: white;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+}
+
+.habit-actions .btn.success:hover {
+  background: linear-gradient(135deg, #059669, #047857);
+  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+}
+
+/* Löschen Button */
+.habit-actions .btn.danger:hover {
+  background: #ef4444;
+  border-color: #ef4444;
+  color: white;
+}
+
+/* ==========================================================================
+   STREAK BADGE (Feuriges Flammen-Upgrade)
+   ========================================================================== */
 .habit-streak {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-
-  min-width: 82px;
-  height: 82px;
-
-  border-radius: 16px;
-
-  border: 1px solid rgba(251, 191, 36, 0.35);
-
+  min-width: 80px;
+  height: 80px;
+  border-radius: 18px;
+  
+  /* Neuer, epischer Orange-Feuer-Verlauf */
+  background: linear-gradient(
+    180deg,
+    rgba(249, 115, 22, 0.15),
+    rgba(239, 68, 68, 0.05)
+  );
+  border: 1px solid rgba(249, 115, 22, 0.4);
   box-shadow:
-    0 0 12px rgba(251, 191, 36, 0.12);
-
-  transition: 0.2s;
+    inset 0 0 15px rgba(249, 115, 22, 0.1),
+    0 4px 15px rgba(0, 0, 0, 0.3);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.habit-streak:hover {
-  transform: translateY(-2px);
-
-  box-shadow:
-    0 0 20px rgba(251, 191, 36, 0.22);
+.habit-item:hover .habit-streak {
+  transform: scale(1.05);
+  border-color: rgba(249, 115, 22, 0.8);
+  box-shadow: 0 0 20px rgba(249, 115, 22, 0.3);
 }
 
-/* ZAHL */
+/* DIE ZAHL (Jetzt extrem leuchtend) */
 .streak-number {
-  font-size: 30px;
-  font-weight: 800;
-
-  color: #4e411ff8;
-
+  font-size: 32px;
+  font-weight: 900;
+  color: #ff9d00; /* Klares, helles Orange-Gold */
+  text-shadow: 
+    0 0 12px rgba(249, 115, 22, 0.6),
+    0 0 2px rgba(249, 115, 22, 0.8);
   line-height: 1;
 }
 
 /* LABEL */
 .streak-label {
   margin-top: 4px;
-
-  font-size: 11px;
-  font-weight: bold;
-
-  letter-spacing: 0.5px;
-
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #f97316;
   text-transform: uppercase;
 }
 
-
-
-/* BUTTONS */
+/* ==========================================================================
+   BUTTONS (Das Action-Interface)
+   ========================================================================== */
 .btn {
   border: none;
-  padding: 6px 10px;
-
-  border-radius: 10px;
+  padding: 10px 16px; /* Etwas mehr Padding für eine bessere Klickfläche */
+  border-radius: 12px;
   cursor: pointer;
+  font-weight: 800; /* Extra fett für den UI-Look */
+  font-size: 13px;
+  letter-spacing: 0.5px;
 
-  font-weight: bold;
-  font-size: 12px;
+  /* Dunklerer, metallischer RPG-Verlauf */
+  background: linear-gradient(
+    180deg,
+    #334155 0%,
+    #1e293b 100%
+  );
+  color: #f1f5f9;
+  
+  /* Feiner Rahmen und innerer Schatten für plastischen 3D-Effekt */
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 4px 6px rgba(0, 0, 0, 0.2);
 
-  background: #334155;
-  color: white;
-
-  transition: 0.2s;
-  width: 100%;
-}
+  transition:
+    transform 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.15s ease,
+    filter 0.15s ease;
+} 
 
 .btn:hover {
-  transform: scale(1.05);
+  transform: translateY(-2px) scale(1.04);
+  filter: brightness(1.2); /* Lässt den Farbverlauf magisch aufleuchten */
+  box-shadow: 
+    0 6px 14px rgba(0, 0, 0, 0.3),
+    0 0 10px rgba(255, 255, 255, 0.05);
 }
 
-/* VARIANTS */
+/* Wenn der Button gedrückt wird (Klick-Feedback) */
+.btn:active {
+  transform: translateY(1px) scale(0.98);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* ==========================================================================
+   VARIANTS (Spezial-Fähigkeiten)
+   ========================================================================== */
+
+/* GEFAHR / LÖSCHEN (Feuriges Rot) */
 .btn.danger {
-  background: #ef4444;
+  background: linear-gradient(180deg, #ef4444 0%, #dc2626 100%);
+  border-color: rgba(239, 68, 68, 0.4);
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 4px 10px rgba(239, 68, 68, 0.15);
 }
 
+.btn.danger:hover {
+  box-shadow: 
+    0 6px 16px rgba(239, 68, 68, 0.4),
+    0 0 12px rgba(239, 68, 68, 0.2);
+}
+
+/* ERFOLG / FERTIG (Heilungs-Grün) */
 .btn.success {
-  background: #22c55e;
-  width: 100px;
+  background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+  width: 110px; /* Minimal breiter, damit Text wie "✔ Fertig" entspannt Platz hat */
+  border-color: rgba(34, 197, 94, 0.4);
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 4px 10px rgba(34, 197, 94, 0.15);
+}
+
+.btn.success:hover {
+  box-shadow: 
+    0 6px 16px rgba(34, 197, 94, 0.4),
+    0 0 12px rgba(34, 197, 94, 0.2);
 }
 
 
 
-
-
-
-
-/* TODO CARD */
+/* ==========================================================================
+   TODO CARD (Das Single-Quest-Log)
+   ========================================================================== */
 .todo-card {
   margin-top: 24px;
-
-  background: #1e293b;
-  border-radius: 18px;
-
-  padding: 20px;
-
-  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  background: linear-gradient(
+    145deg,
+    rgba(30, 41, 59, 0.75),
+    rgba(15, 23, 42, 0.95)
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
 }
 
 /* HEADER */
@@ -495,61 +866,74 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-
-  margin-bottom: 16px;
+  margin-bottom: 20px;
 }
 
-/* BUTTON */
+.todo-header h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+/* BUTTON (Lila Quest-Add-Button) */
 .add-todo-btn {
-  background: #8735d5;
+  background: linear-gradient(135deg, #8735d5, #6366f1);
   color: white;
-
   border: none;
-  padding: 10px 14px;
-
-  border-radius: 12px;
-
-  font-weight: bold;
+  padding: 10px 18px;
+  border-radius: 14px;
+  font-weight: 700;
   cursor: pointer;
-
-  transition: 0.2s;
+  box-shadow: 0 4px 15px rgba(135, 53, 213, 0.3);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .add-todo-btn:hover {
-  background: #7019c2;
-  transform: scale(1.05);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(135, 53, 213, 0.5);
+  filter: brightness(1.1);
 }
 
 /* LISTE */
 .todo-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
-/* ITEM */
+/* ITEM (Die einzelne Quest) */
 .todo-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
-
-  gap: 12px;
-
-  background: #0f172a;
-  border: 1px solid #334155;
-
-  border-radius: 14px;
-
-  padding: 14px;
-
-  transition: all 0.25s ease;
+  gap: 20px;
+  
+  background: linear-gradient(
+    145deg,
+    rgba(15, 23, 42, 0.8),
+    rgba(2, 6, 23, 0.9)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 18px;
+  padding: 16px;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* TODO LEFT FIX */
+.todo-item:hover {
+  transform: translateX(4px); /* Schiebt sich wie die Habits cool rein */
+  border-color: rgba(56, 189, 248, 0.3); /* Leicht bläulicher Schimmer für To-Dos */
+  box-shadow:
+    0 12px 30px rgba(0,0,0,0.4),
+    0 0 20px rgba(56, 189, 248, 0.1);
+}
+
+/* LEFT WRAPPER */
 .todo-left {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
+  flex: 1;
+  min-width: 0;
 }
 
 /* TEXT BLOCK */
@@ -557,18 +941,18 @@ body {
   display: flex;
   flex-direction: column;
   gap: 4px;
-
   flex: 1;
 }
 
 .todo-title {
   font-weight: 700;
   font-size: 18px;
+  color: #f1f5f9;
 }
 
 .todo-meta {
-  font-size: 15px;
-  opacity: 0.7;
+  font-size: 14px;
+  color: #94a3b8;
 }
 
 /* ACTION AREA */
@@ -578,119 +962,565 @@ body {
   align-items: center;
 }
 
-/* FERTIG BUTTON EXTRA STYLE */
+/* Mobile-Ansicht: Falls der Platz eng wird, bricht das Item sauber um */
+@media (max-width: 600px) {
+  .todo-item { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .todo-actions { width: 100%; justify-content: flex-end; }
+}
+
+/* ==========================================================================
+   BUTTON TUNING (Kompakt & Reaktionsschnell)
+   ========================================================================== */
+
+/* ALLGEMEINE SEITEN-BUTTONS (Zahnrad & Mülltonne) */
 .btn.small {
-  width: 75px;
-  height: 34px;
-
+  width: 38px; /* Zu einem perfekten Quadrat gemacht wie bei den Habits */
+  height: 38px;
   padding: 0;
-
   display: flex;
   justify-content: center;
   align-items: center;
-
-  font-size: 13px;
-
-  border-radius: 10px;
-
-  background: #334155;
-  color: white;
-
-  transition: 0.2s;
-}
-
-.done-btn {
-  background: linear-gradient(135deg, #22c55e, #16a34a);
-  color: white;
-
-  padding: 8px 14px;
-  border-radius: 10px;
-
-  font-weight: 700;
-
-  box-shadow: 0 0 12px rgba(34,197,94,0.25);
-
-  transition: 0.2s;
-}
-
-.done-btn:hover {
-  transform: scale(1.05);
-  box-shadow: 0 0 18px rgba(34,197,94,0.4);
+  font-size: 14px;
+  border-radius: 12px;
+  background: rgba(30, 41, 59, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
 .btn.small:hover {
-  transform: scale(1.08);
+  background: #334155;
+  transform: translateY(-2px) scale(1.05);
 }
 
-.btn.small.danger {
+/* GEFAHR / LÖSCHEN */
+.btn.small.danger:hover {
   background: #ef4444;
+  border-color: #ef4444;
+  color: white;
+}
+
+/* EXKLUSIVER FERTIG-BUTTON (Beute einsammeln) */
+.done-btn {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 13px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.25);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.done-btn:hover {
+  transform: translateY(-2px) scale(1.04);
+  filter: brightness(1.1);
+  box-shadow: 0 6px 18px rgba(34, 197, 94, 0.45);
+}
+
+.done-btn:active {
+  transform: translateY(1px) scale(0.98);
 }
 
 
 
 
+
+
+/* ==========================================================================
+   EINHEITLICHE AKTIONS-BUTTONS (Für Habits & To-Dos)
+   ========================================================================== */
+
+/* Die Container für die Buttons angleichen */
+.habit-actions, .todo-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Universeller Style für die kleinen Icons (Zahnrad ⚙️ und Mülltonne 🗑) */
+.habit-actions .btn, 
+.btn.small {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  
+  font-size: 14px;
+  border-radius: 12px;
+  
+  background: rgba(30, 41, 59, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  cursor: pointer;
+  
+  transition: all 0.2s ease;
+}
+
+/* Gemeinsamer Hover-Effekt für die Standard-Icons */
+.habit-actions .btn:hover, 
+.btn.small:hover {
+  background: #334155;
+  transform: translateY(-2px) scale(1.05);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Roter Löschen-Button (Gilt jetzt exakt gleich für Habit & To-Do) */
+.habit-actions .btn.danger, 
+.btn.small.danger {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.3);
+  color: #ef4444;
+}
+
+.habit-actions .btn.danger:hover, 
+.btn.small.danger:hover {
+  background: #ef4444;
+  border-color: #ef4444;
+  color: white;
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.4);
+}
+
+/* ==========================================================================
+   GROSSE FERTIG-BUTTONS (Unterschiedliche Breiten, aber gleicher Style)
+   ========================================================================== */
+.habit-actions .btn.success, 
+.done-btn {
+  width: auto; /* Passt sich dem Text an */
+  height: 38px; /* Exakt so hoch wie die Icon-Buttons daneben */
+  padding: 0 16px;
+  
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  
+  font-weight: 800;
+  font-size: 13px;
+  cursor: pointer;
+  
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.habit-actions .btn.success:hover, 
+.done-btn:hover {
+  transform: translateY(-2px) scale(1.04);
+  filter: brightness(1.1);
+  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.45);
+}
+
+
+
+
+
+
+
+
+/* ==========================================================================
+   NOGO CARD (Die Gefahren- & Straf-Mechanik)
+   ========================================================================== */
+.nogo-card {
+  margin-top: 24px;
+  background: linear-gradient(
+    145deg,
+    rgba(30, 41, 59, 0.75),
+    rgba(15, 23, 42, 0.95)
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  
+  border: 1px solid rgba(239, 68, 68, 0.15); /* Rötlicher Schimmer für Gefahr */
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+}
+
+/* HEADER */
+.nogo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.nogo-header h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+/* ADD BUTTON (Bedrohliches Alarm-Rot) */
+.add-nogo-btn {
+  background: linear-gradient(135deg, #dc2626, #991b1b);
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(220, 38, 38, 0.3);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.add-nogo-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(220, 38, 38, 0.5);
+  filter: brightness(1.1);
+}
+
+/* LIST */
+.nogo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ITEM (Gespieltes Layout wie bei Habits für perfekte Symmetrie) */
+.nogo-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-direction: row-reverse; /* Strafe links, Text & Buttons rechts */
+  
+  background: linear-gradient(
+    145deg,
+    rgba(20, 15, 25, 0.85),
+    rgba(10, 5, 10, 0.95)
+  );
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: 20px;
+  padding: 18px;
+  gap: 20px;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nogo-item:hover {
+  transform: translateX(4px);
+  border-color: rgba(239, 68, 68, 0.5);
+  box-shadow:
+    0 12px 30px rgba(0,0,0,0.4),
+    0 0 20px rgba(239, 68, 68, 0.15);
+}
+
+/* MAIN */
+.nogo-main {
+  display: flex;
+  flex-direction: row; /* Horizontal nebeneinander */
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex: 1;
+  width: 100%;
+}
+
+@media (max-width: 600px) {
+  .nogo-item { flex-direction: column; }
+  .nogo-main { flex-direction: column; align-items: flex-start; }
+  .nogo-actions { width: 100%; justify-content: flex-end; }
+}
+
+/* INFO */
+.nogo-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.nogo-name {
+  font-weight: 700;
+  font-size: 18px;
+  color: #fecaca;
+  text-shadow: 0 0 8px rgba(254, 202, 202, 0.15);
+}
+
+.nogo-meta {
+  font-size: 14px;
+  color: #94a3b8;
+}
+
+/* ACTIONS & ICON BUTTON FIXES */
+.nogo-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Bindet die Standard-Icons (Zahnrad/Mülltonne) in das globale Design ein */
+.nogo-actions .btn {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 14px;
+  border-radius: 12px;
+  background: rgba(30, 41, 59, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nogo-actions .btn:hover {
+  background: #334155;
+  transform: translateY(-2px) scale(1.05);
+}
+
+/* PENALTY BOX (Zähler für Fehlschläge) */
+.nogo-penalty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 80px;
+  height: 80px;
+  border-radius: 18px;
+  
+  background: linear-gradient(
+    180deg,
+    rgba(239, 68, 68, 0.15),
+    rgba(15, 23, 42, 0.4)
+  );
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  box-shadow:
+    inset 0 0 15px rgba(239, 68, 68, 0.1),
+    0 4px 15px rgba(0, 0, 0, 0.3);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nogo-item:hover .nogo-penalty {
+  transform: scale(1.05);
+  border-color: rgba(239, 68, 68, 0.8);
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.3);
+}
+
+/* NUMBER (Schnittiger, bedrohlicher Glow) */
+.penalty-number {
+  font-size: 32px;
+  font-weight: 900;
+  color: #ef4444;
+  text-shadow: 
+    0 0 12px rgba(239, 68, 68, 0.6),
+    0 0 2px rgba(239, 68, 68, 0.8);
+  line-height: 1;
+}
+
+/* LABEL */
+.penalty-label {
+  margin-top: 4px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #f87171;
+  text-transform: uppercase;
+}
+
+/* FAIL BUTTON (Auslöser der Strafe) */
+.btn.fail {
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  border: none;
+  width: 110px;
+  height: 38px;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 13px;
+  color: white;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn.fail:hover {
+  transform: translateY(-2px) scale(1.04);
+  filter: brightness(1.1);
+  box-shadow: 0 6px 16px rgba(239, 68, 68, 0.45);
+}
+
+
+/* ==========================================================================
+   NOGO POPUP
+   ========================================================================== */
+#nogo-popup .popup-content {
+  background: linear-gradient(145deg, #1e293b, #0f172a);
+  border: 2px solid rgba(239, 68, 68, 0.4); /* Finstere rote Border */
+  border-radius: 24px;
+  padding: 28px;
+  width: 380px; /* Leicht vergrößert für besseren Platzkomfort */
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+}
+
+#nogo-popup h2 {
+  margin: 0 0 4px 0;
+  font-size: 22px;
+  font-weight: 800;
+  color: #fecaca;
+  text-shadow: 0 0 10px rgba(239, 68, 68, 0.3);
+}
+
+#nogo-popup input,
+#nogo-popup select {
+  background: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 12px 14px;
+  color: white;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+#nogo-popup input:focus,
+#nogo-popup select:focus {
+  border-color: #ef4444;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.25);
+}
+
+#nogo-popup .popup-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+  justify-content: flex-end;
+}
+
+
+/* ==========================================================================
+   SETTINGS CARD (Die Systemsteuerung / Gefahrenzone)
+   ========================================================================== */
 .settings-card {
   margin-top: 24px;
-
-  background: #1e293b;
-  border-radius: 18px;
-  padding: 20px;
-
-  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  background: linear-gradient(
+    145deg,
+    rgba(30, 41, 59, 0.75),
+    rgba(15, 23, 42, 0.95)
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  
+  /* Subtiler roter Warnrahmen, um die Gefahrenzone zu markieren */
+  border: 1px solid rgba(239, 68, 68, 0.2); 
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
 }
 
+.settings-card h2 {
+  margin: 0 0 16px 0;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+/* SETTINGS BOX */
 .settings-box {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 20px;
+  background: rgba(15, 23, 42, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+/* Mobile-Sicherheit: Falls der Platz eng wird, bricht die Box sauber um */
+@media (max-width: 600px) {
+  .settings-box {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .reset-btn {
+    width: 100%;
+    justify-content: center;
+  }
 }
 
 .settings-info p {
   margin: 0;
-  opacity: 0.8;
+  color: #94a3b8;
   font-size: 14px;
+  line-height: 1.5;
 }
 
+/* WARN-TEXT */
 .warning {
   color: #f87171;
+  font-weight: 700;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
   margin-top: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
+/* ==========================================================================
+   RESET BUTTON (Die nukleare Option)
+   ========================================================================== */
 .reset-btn {
-  background: #ef4444;
+  background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
   color: white;
-
-  border: none;
-  padding: 12px 16px;
-
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  padding: 12px 20px;
   border-radius: 12px;
-  font-weight: bold;
-
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.5px;
   cursor: pointer;
-
-  transition: 0.2s;
+  
+  /* 3D-Effekt passend zu den anderen Buttons */
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 4px 12px rgba(239, 68, 68, 0.25);
+    
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-flex;
+  align-items: center;
 }
 
 .reset-btn:hover {
-  transform: scale(1.05);
-  background: #dc2626;
+  transform: translateY(-2px) scale(1.03);
+  filter: brightness(1.1);
+  box-shadow: 
+    0 6px 16px rgba(239, 68, 68, 0.45),
+    0 0 12px rgba(239, 68, 68, 0.2);
+}
+
+.reset-btn:active {
+  transform: translateY(1px) scale(0.98);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
 }
 
 
-/* OVERLAY */
+
+/* ==========================================================================
+   POPUP SYSTEM (Das Erstellungs-Menü)
+   ========================================================================= */
 .popup {
   position: fixed;
   inset: 0;
-
-  background: rgba(0,0,0,0.72);
-  backdrop-filter: blur(4px);
-
+  background: rgba(2, 6, 23, 0.8); /* Dunklerer Overlay für mehr Fokus */
+  backdrop-filter: blur(8px); /* Stärkerer Blur für Tiefenwirkung */
+  -webkit-backdrop-filter: blur(8px);
   display: flex;
   justify-content: center;
   align-items: center;
-
-  z-index: 999;
+  z-index: 1000; /* Über den Cards positioniert */
 }
 
 /* HIDDEN */
@@ -698,37 +1528,30 @@ body {
   display: none;
 }
 
-/* BOX */
+/* POPUP BOX */
 .popup-box {
-
   width: 100%;
   max-width: 380px;
-
-  background: #1e293b;
-
-  border: 1px solid #334155;
-  border-radius: 22px;
-
-  padding: 26px;
-
-  box-shadow:
-    0 20px 50px rgba(0,0,0,0.45);
-
+  background: linear-gradient(145deg, #1e293b, #0f172a);
+  border: 1px solid rgba(135, 53, 213, 0.25); /* Subtiler lila Magie-Rahmen */
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: 
+    0 25px 60px rgba(0, 0, 0, 0.65),
+    0 0 30px rgba(135, 53, 213, 0.05);
+    
   display: flex;
   flex-direction: column;
   gap: 16px;
-
-  animation: popupShow 0.18s ease;
+  animation: popupShow 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); /* Elastischer Pop-Effekt */
 }
 
-/* ANIMATION */
+/* ANIMATION (Weicher und dynamischer) */
 @keyframes popupShow {
-
   from {
     opacity: 0;
-    transform: scale(0.95) translateY(10px);
+    transform: scale(0.92) translateY(15px);
   }
-
   to {
     opacity: 1;
     transform: scale(1) translateY(0);
@@ -738,144 +1561,142 @@ body {
 /* TITLE */
 .popup-box h3 {
   margin: 0;
-
   font-size: 24px;
   font-weight: 800;
-
-  color: white;
 }
 
 /* LABEL */
 .popup-box label {
-
-  font-size: 14px;
-  font-weight: bold;
-
-  opacity: 0.75;
-
-  margin-bottom: -6px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: -4px;
 }
 
-/* INPUTS */
+/* INPUTS & SELECTS */
 .popup-box input,
 .popup-box select {
-
   background: #0f172a;
-  color: white;
-
-  border: 1px solid #334155;
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 14px;
-
   padding: 14px;
-
   font-size: 15px;
-
+  font-weight: 600;
   outline: none;
-
-  transition: 0.2s;
+  transition: all 0.2s ease;
 }
 
-/* FOCUS */
+/* FOCUS (Magisches Aufleuchten) */
 .popup-box input:focus,
 .popup-box select:focus {
-
   border-color: #8735d5;
-
-  box-shadow:
-    0 0 0 4px rgba(135,53,213,0.18);
+  box-shadow: 0 0 15px rgba(135, 53, 213, 0.25);
+  background: #111a2e;
 }
 
 /* PLACEHOLDER */
 .popup-box input::placeholder {
-  color: rgba(255,255,255,0.4);
+  color: #475569;
 }
 
-/* ACTIONS */
+/* ACTIONS AREA */
 .popup-actions {
-
   display: flex;
-  gap: 10px;
-
+  gap: 12px;
   margin-top: 8px;
 }
 
-/* BUTTONS */
+/* BUTTONS BASE */
 .popup-actions button {
-
   flex: 1;
-
   border: none;
   border-radius: 14px;
-
-  padding: 12px;
-
-  font-weight: bold;
+  padding: 14px;
+  font-weight: 800;
   font-size: 14px;
-
   cursor: pointer;
-
-  transition: 0.2s;
+  transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* CREATE */
+/* CREATE BUTTON (Quest annehmen) */
 .popup-actions button:first-child {
-
-  background: linear-gradient(
-    135deg,
-    #8735d5,
-    #7019c2
-  );
-
+  background: linear-gradient(135deg, #8735d5, #6366f1);
   color: white;
+  box-shadow: 0 4px 15px rgba(135, 53, 213, 0.3);
 }
 
 .popup-actions button:first-child:hover {
-
   transform: translateY(-2px);
-
-  box-shadow:
-    0 10px 20px rgba(135,53,213,0.35);
+  filter: brightness(1.1);
+  box-shadow: 0 6px 20px rgba(135, 53, 213, 0.5);
 }
 
-/* CANCEL */
+/* CANCEL BUTTON (Abbrechen) */
 .popup-actions button:last-child {
-
-  background: #334155;
-  color: white;
+  background: linear-gradient(180deg, #334155, #1e293b);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  color: #94a3b8;
 }
 
 .popup-actions button:last-child:hover {
-
-  background: #475569;
-
+  background: #334155;
+  color: #f1f5f9;
   transform: translateY(-2px);
 }
 
+/* Klick-Feedback für beide Buttons */
+.popup-actions button:active {
+  transform: translateY(1px);
+}
 
 
+/* ==========================================================================
+   STREAK ZUSTÄNDE (Dynamische Klassen für das JavaScript)
+   ========================================================================= */
 
+/* Wenn die Serie auf 0 steht (Inaktiv / Kalt) */
 .streak-off {
-
-  background: #0f172a;
-  color: white;
-
-  border: 1px solid #334155;
-
-  box-shadow: none;
+  background: rgba(15, 23, 42, 0.6) !important;
+  border: 1px dashed rgba(255, 255, 255, 0.08) !important;
+  box-shadow: none !important;
 }
 
+.streak-off .streak-number {
+  color: #475569 !important;
+  text-shadow: none !important;
+}
+
+.streak-off .streak-label {
+  color: #475569 !important;
+}
+
+/* Wenn das Habit HEUTE bereits erledigt wurde (Glühender Meilenstein) */
 .streak-done {
-
-  background: rgba(251, 190, 36, 0.85);
-
-  border: 1px solid rgba(251, 191, 36, 0.4);
-
+  background: linear-gradient(180deg, rgba(251, 191, 36, 0.25), rgba(217, 119, 6, 0.1)) !important;
+  border: 1px solid rgba(251, 191, 36, 0.6) !important;
   box-shadow:
-    0 0 20px rgba(251, 191, 36, 0.25);
+    inset 0 0 15px rgba(251, 191, 36, 0.15),
+    0 0 25px rgba(251, 191, 36, 0.3) !important;
+  animation: goldGlow 3s infinite ease-in-out;
 }
 
+.streak-done .streak-number {
+  color: #fbbf24 !important;
+  text-shadow: 0 0 15px rgba(251, 191, 36, 0.8) !important;
+}
 
+.streak-done .streak-label {
+  color: #fbbf24 !important;
+}
 
+/* Zusätzlicher, epischer Puls-Effekt für die aktive Streak */
+@keyframes goldGlow {
+  0%, 100% { box-shadow: inset 0 0 15px rgba(251, 191, 36, 0.15), 0 0 20px rgba(251, 191, 36, 0.2); }
+  50% { box-shadow: inset 0 0 15px rgba(251, 191, 36, 0.25), 0 0 35px rgba(251, 191, 36, 0.5); }
+}
 
 
 /* RESPONSIVE */
